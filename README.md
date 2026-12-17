@@ -1,6 +1,6 @@
 # Ridbowt Tray Flag [![GitHub Release](https://img.shields.io/github/v/release/Ridbowt/TrayFlag?label=version)](https://github.com/Ridbowt/TrayFlag/releases)
 
-[English](README.md) | [Русский](README.ru.md)
+[English](README.md) | [Русский](README.ru.md) | [简体中文](README.zh-CN.md)
 
 **Ridbowt Tray Flag** is a lightweight Windows IP geolocation tool that displays your current public IP address, geographic location, and country flag directly in the system tray.
 
@@ -82,7 +82,7 @@ Ridbowt Tray Flag offers a few simple options to customize its behavior:
 
 | Setting | Description |
 |---|---|
-| Language | Choose English or Russian |
+| Language | Choose English, Russian or Simplified Chinese |
 | Update Interval | Set how often your IP is checked (5–600 seconds) |
 | Idle Threshold | Set the inactivity period before reducing check frequency (0–120 minutes) |
 | IPinfo Token | Enter your optional API token |
