@@ -17,7 +17,7 @@ Check your external IP address at a glance, see its approximate location, identi
 - **Adaptive Checking** — reduces checking frequency while your computer is idle.
 - **Quick Actions** — open Speedtest, check for DNS leaks, or view your IP details online.
 - **Copy to Clipboard** — click the IP address, city, or provider in the context menu to copy it.
-- **English and Russian** — choose your preferred interface language.
+- **English, Russian and Simplified Chinese** — choose your preferred interface language.
 - **Portable Mode** — keep your settings and logs next to the executable.
 - **Start with Windows** — launch Ridbowt Tray Flag automatically when you sign in.
 

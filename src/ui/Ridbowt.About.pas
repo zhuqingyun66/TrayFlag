@@ -65,7 +65,7 @@ implementation
 
 uses
   LCLIntf, Math, Ridbowt.Themes, Ridbowt.Constants,
-  Ridbowt.DarkControls, Ridbowt.Emoji, Ridbowt.Resources;
+  Ridbowt.DarkControls, Ridbowt.Emoji, Ridbowt.Resources, Ridbowt.Fonts;
 
 // SetForegroundWindow объявлена напрямую: модуль Windows здесь не нужен.
 function WinSetForegroundWindow(hWnd: PtrUInt): LongBool; stdcall;
@@ -399,6 +399,7 @@ end;
 procedure TFormAbout.Bind(ATranslator: TTranslator);
 begin
   FTranslator := ATranslator;
+  ApplyLanguageFont(Self, FTranslator.CurrentLang);
 
   Caption := StripEmoji(ATranslator.Get('about_title'));
   FVersionLabel.Caption := ATranslator.Get('about_version_prefix') +

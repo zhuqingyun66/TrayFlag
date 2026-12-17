@@ -6,7 +6,7 @@ interface
 
 uses
   Classes, SysUtils, Types, Forms, Controls, Graphics, StdCtrls, Spin, ExtCtrls,
-  Ridbowt.Config, Ridbowt.Translator, Ridbowt.Autostart, LCLType;
+  Ridbowt.Config, Ridbowt.Translator, Ridbowt.Autostart, Ridbowt.Fonts, LCLType;
 
 type
   TFormSettings = class(TForm)
@@ -841,6 +841,7 @@ begin
   FConfig := AConfig;
   FTranslator := ATranslator;
   FI18nDir := AI18nDir;
+  ApplyLanguageFont(Self, FTranslator.CurrentLang);
 
   PopulateLanguages;
 

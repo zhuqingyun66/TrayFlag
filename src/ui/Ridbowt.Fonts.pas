@@ -4,8 +4,15 @@ unit Ridbowt.Fonts;
 
 interface
 
+uses
+  Controls, Graphics;
+
 function LoadAppFonts(const AFontDirectory: string): Boolean;
 procedure UnloadAppFonts;
+
+// Inter has no CJK glyphs: for Chinese, switch the control tree to
+// Microsoft YaHei UI so text does not render as boxes on Windows.
+procedure ApplyLanguageFont(AControl: TControl; const ALangCode: string);
 
 implementation
 
@@ -97,6 +104,25 @@ begin
   LoadedFonts.Free;
   LoadedFonts := nil;
   {$ENDIF}
+end;
+
+procedure ApplyLanguageFont(AControl: TControl; const ALangCode: string);
+var
+  I: Integer;
+begin
+  if (AControl = nil) or (ALangCode <> 'zh') then
+    Exit;
+
+  if Pos('Inter', AControl.Font.Name) = 1 then
+  begin
+    if Pos('SemiBold', AControl.Font.Name) > 0 then
+      AControl.Font.Style := AControl.Font.Style + [fsBold];
+    AControl.Font.Name := 'Microsoft YaHei UI';
+  end;
+
+  if AControl is TWinControl then
+    for I := 0 to TWinControl(AControl).ControlCount - 1 do
+      ApplyLanguageFont(TWinControl(AControl).Controls[I], ALangCode);
 end;
 
 end.
