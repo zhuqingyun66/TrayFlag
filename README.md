@@ -1,146 +1,120 @@
-# Ridbowt Tray Flag [![GitHub Release](https://img.shields.io/github/v/release/Ridbowt/TrayFlag?label=version)](https://github.com/Ridbowt/TrayFlag/releases)
+# Ridbowt Tray Flag [![GitHub Release](https://img.shields.io/github/v/release/zhuqingyun66/TrayFlag?label=version)](https://github.com/zhuqingyun66/TrayFlag/releases)
 
-[English](README.md) | [Русский](README.ru.md) | [简体中文](README.zh-CN.md)
+[English](README.en.md) | [Русский](README.ru.md) | 简体中文
 
-**Ridbowt Tray Flag** is a lightweight Windows IP geolocation tool that displays your current public IP address, geographic location, and country flag directly in the system tray.
+**Ridbowt Tray Flag** 是一款轻量级的 Windows IP 地理位置工具，可在系统托盘中直接显示你当前的公网 IP 地址、地理位置和国家旗帜。
 
-Check your external IP address at a glance, see its approximate location, identify your network provider, and keep track of IP changes without opening a browser.
+无需打开浏览器，即可一眼查看你的外部 IP 地址、大致位置和网络运营商，并随时掌握 IP 的变化。
 
-## 🌍 Features
+> 本仓库是 [Ridbowt/TrayFlag](https://github.com/Ridbowt/TrayFlag) 的 Fork，增加了简体中文界面支持。中文版下载见 [Releases](https://github.com/zhuqingyun66/TrayFlag/releases)。
 
-- **Country Flag Indicator** — see your current country flag in the Windows system tray.
-- **Public IP Checker** — quickly check your current public IPv4 or IPv6 address.
-- **IP Geolocation** — view your country, city, and network provider.
-- **Cloudflare WARP Detection.** The application detects an active Cloudflare WARP connection and displays an additional indicator.
-- **Automatic IP Checks** — periodically checks your public IP and refreshes location information.
-- **IP Change Notifications** — optional sound alerts and notifications when your IP address or connection status changes.
-- **Adaptive Checking** — reduces checking frequency while your computer is idle.
-- **Quick Actions** — open Speedtest, check for DNS leaks, or view your IP details online.
-- **Copy to Clipboard** — click the IP address, city, or provider in the context menu to copy it.
-- **English, Russian and Simplified Chinese** — choose your preferred interface language.
-- **Portable Mode** — keep your settings and logs next to the executable.
-- **Start with Windows** — launch Ridbowt Tray Flag automatically when you sign in.
+## 🌍 功能
 
-Ridbowt Tray Flag comes as a single executable. No installation or additional resource files are required.
+- **国家旗帜指示器** — 在 Windows 系统托盘中查看当前出口的国家旗帜。
+- **公网 IP 查询** — 快速查看当前公网 IPv4 或 IPv6 地址。
+- **IP 地理位置** — 查看所在国家、城市和网络运营商。
+- **Cloudflare WARP 检测** — 检测到 WARP 连接时显示额外指示。
+- **自动检查 IP** — 定期检查公网 IP 并刷新位置信息。
+- **IP 变化通知** — IP 变化时可选播放音效和显示通知。
+- **自适应检查** — 电脑空闲时降低检查频率。
+- **快捷操作** — 打开测速、检查 DNS 泄露或在线查看 IP 详情。
+- **复制到剪贴板** — 点击右键菜单中的 IP、城市或运营商即可复制。
+- **英文、俄文和简体中文** — 可选择界面语言。中文 Windows 首次运行自动使用中文。
+- **便携模式** — 设置和日志保存在可执行文件旁。
+- **开机自启动** — 登录 Windows 时自动启动。
 
-## 🚀 How to Use
+Ridbowt Tray Flag 是单个可执行文件，无需安装，也不需要额外的资源文件。
 
-1. Download `RidbowtTrayFlag.exe` from the [latest release](https://github.com/Ridbowt/TrayFlag/releases/latest).
-2. Run the executable.
-3. Wait for the initial IP and location detection.
-4. Your country flag will appear in the Windows system tray.
+## 🚀 使用方法
 
-**Mouse actions:**
+1. 从 [最新 Release](https://github.com/zhuqingyun66/TrayFlag/releases/latest) 下载中文版压缩包，解压得到 `RidbowtTrayFlag.exe`。
+2. 运行该程序。首次运行如遇 SmartScreen 提示（程序未签名），点「更多信息 → 仍要运行」。
+3. 等待首次 IP 和位置检测完成。
+4. 国家旗帜会出现在 Windows 系统托盘中。
 
-| Action | Description |
+**鼠标操作：**
+
+| 操作 | 说明 |
 |---|---|
-| Left-click | Check your IP address now |
-| Right-click | Open the context menu |
+| 左键单击 | 立即检查 IP 地址 |
+| 右键单击 | 打开右键菜单 |
 
-The context menu provides quick access to your IP information, settings, and online tools.
+右键菜单可快速查看 IP 信息、打开设置和使用在线工具。点击 IP、城市或运营商可复制对应内容。
 
-Click the IP address, city, or provider to copy the corresponding value.
+## 🔑 IPinfo API 令牌（推荐）
 
-## 🔑 IPinfo API Token (Recommended)
+IPinfo API 令牌是可选的，但推荐填写，可让地理位置查询更可靠。
 
-An IPinfo API token is optional, but recommended for more reliable geolocation requests.
+Ridbowt Tray Flag 使用 IPinfo 获取公网 IP 的详细信息，包括城市和网络运营商。不填令牌时使用 IPinfo 的共享公共额度，同一公网 IP 的用户共用，可能偶尔触发限流。填写自己的令牌后使用账号专属额度，免费账号即可。
 
-Ridbowt Tray Flag uses IPinfo to retrieve detailed information about your public IP address, including your city and network provider.
+### 🔐 如何获取令牌
 
-Without a token, requests use IPinfo's shared public API allowance. Since this allowance is shared by users accessing the service from the same public IP address, rate limits may occasionally affect your requests.
+1. 访问 [ipinfo.io](https://ipinfo.io/)，创建免费账号或登录。
+2. 打开 [IPinfo 控制台](https://ipinfo.io/dashboard)，复制 API 访问令牌。
+3. 打开 Ridbowt Tray Flag 设置，将令牌粘贴到 **ipinfo 令牌（可选）** 一栏。
+4. 点击 **确定** 保存。
 
-Using your own token gives you an account-specific request allowance, depending on your IPinfo plan.
+令牌仅用于从 IPinfo 获取 IP 信息。
 
-A free IPinfo account is sufficient to get started.
+> **隐私提示：** 请妥善保管令牌，不要公开分享，也不要出现在截图中。
 
-### 🔐 How to Get a Token
+### ⚠️ 令牌泄露时
 
-1. Visit [ipinfo.io](https://ipinfo.io/).
-2. Create a free account or sign in.
-3. Open your [IPinfo Dashboard](https://ipinfo.io/dashboard).
-4. Copy your API access token.
-5. Open Ridbowt Tray Flag settings.
-6. Paste the token into the **IPinfo Token (optional)** field.
-7. Click **OK** to save.
+如果你不慎公开了令牌，请联系 [IPinfo 支持](https://ipinfo.io/support) 申请新令牌，然后在设置中替换。
 
-Your token is used only to retrieve IP information from IPinfo.
+## ⚙️ 设置
 
-> **Privacy tip:** Keep your API token private. Never share it publicly or include it in screenshots.
-
-### ⚠️ If Your Token Is Exposed
-
-If you accidentally publish your API token or suspect that someone else has gained access to it:
-
-1. Contact [IPinfo Support](https://ipinfo.io/support) and request a new token.
-2. Once you receive the new token, replace the old one in Ridbowt Tray Flag settings.
-
-According to IPinfo, new tokens in this situation are issued through their support team. [Source](https://community.ipinfo.io/t/generating-a-new-api-token/7236).
-
-## ⚙️ Settings
-
-Ridbowt Tray Flag offers a few simple options to customize its behavior:
-
-| Setting | Description |
+| 设置 | 说明 |
 |---|---|
-| Language | Choose English, Russian or Simplified Chinese |
-| Update Interval | Set how often your IP is checked (5–600 seconds) |
-| Idle Threshold | Set the inactivity period before reducing check frequency (0–120 minutes) |
-| IPinfo Token | Enter your optional API token |
-| Sound Volume | Off, Low, Medium, or High |
-| Balloon Notifications | Enable or disable notifications |
-| Start with Windows | Launch the app when you sign in |
-| Portable Mode | Store settings and logs beside the executable |
+| 语言 | 选择英文、俄文或简体中文 |
+| 更新间隔 | IP 检查间隔（5–600 秒） |
+| 空闲判定时间 | 多久无操作后进入空闲模式（0–120 分钟） |
+| IPinfo 令牌 | 填写可选的 API 令牌 |
+| 音效音量 | 关闭、低、中、高 |
+| 气泡通知 | 启用或禁用通知 |
+| 开机自启动 | 登录 Windows 时自动启动 |
+| 便携模式 | 设置和日志保存在程序旁 |
 
-Changes are saved when you click **OK**.
+点击 **确定** 后更改生效。
 
-## 🖼️ Screenshots
+## 🖼️ 截图
 
-| Menu | Settings | About |
+| 菜单 | 设置 | 关于 |
 |:---:|:---:|:---:|
-| ![Menu](screenshots/01_RidbowtTrayFlag-menu-EN.png) | ![Settings](screenshots/02_RidbowtTrayFlag-settings-EN.png) | ![About](screenshots/03_RidbowtTrayFlag-about-EN.png) |
+| ![菜单](screenshots/01_RidbowtTrayFlag-menu-EN.png) | ![设置](screenshots/02_RidbowtTrayFlag-settings-EN.png) | ![关于](screenshots/03_RidbowtTrayFlag-about-EN.png) |
 
-## 🛠️ Building from Source
+## 🛠️ 从源码构建
 
-**Requirements:**
+**要求：**
 
-- Windows 10 or Windows 11 (64-bit)
-- Lazarus IDE and Free Pascal Compiler
-- PowerShell 7 or later
+- Windows 10 或 Windows 11（64 位）
+- Lazarus IDE 和 Free Pascal 编译器
+- PowerShell 7 或更高版本
 
-To build the application:
+构建步骤：
 
-1. Clone or download this repository.
-2. If necessary, update the paths to `fpcres.exe` and `lazbuild.exe` at the beginning of `BuildResources.ps1`.
-3. Open PowerShell 7 in the project directory.
-4. Run:
+1. 克隆或下载本仓库。
+2. 如有需要，修改 `BuildResources.ps1` 开头的 `fpcres.exe` 和 `lazbuild.exe` 路径。
+3. 在项目目录打开 PowerShell 7，运行：
 
         .\BuildResources.ps1
 
-The script prepares the required resources and builds `RidbowtTrayFlag.exe` in the project directory.
+脚本会准备所需资源，并在项目目录生成 `RidbowtTrayFlag.exe`。
 
-## 📦 Third-Party Resources
+## 📦 第三方资源
 
-Ridbowt Tray Flag uses the following third-party resources:
-
-- Inter Font — https://rsms.me/inter/
+- Inter 字体 — https://rsms.me/inter/
 - Twemoji — https://github.com/jdecked/twemoji
-- Country Flags — https://github.com/lipis/flag-icons
-- Sound Effects — Universfield (Error 08, New notification 09) — https://pixabay.com/users/universfield-28281460/
-- Application Icon — Magnific — https://www.flaticon.com/free-icon/place_449970
+- 国家旗帜 — https://github.com/lipis/flag-icons
+- 音效 — Universfield（Error 08、New notification 09）— https://pixabay.com/users/universfield-28281460/
+- 应用图标 — Magnific — https://www.flaticon.com/free-icon/place_449970
 
-Third-party license files are included in the `LICENSES` directory.
+第三方许可证文件位于 `LICENSES` 目录。
 
-## 📄 License
+## 📄 许可证
 
-Ridbowt Tray Flag is licensed under the [MIT License](LICENSE).
+Ridbowt Tray Flag 采用 [MIT License](LICENSE)。
 
-## 🔎 Keywords
+## 🔎 关键词
 
-IP geolocation, geolocation tool, country flag, tray flag, IP flag checker, Windows tray IP, show my IP, current IP location, IP notifier, external IP tracker, public IP checker, country flag indicator.
-
-Проверка IP-адреса, определение местоположения по IP, флаг страны в системном трее Windows.
-
-## 📢 Connect
-
-Stay updated and follow Ridbowt Tray Flag on Telegram:\
-[Ridbowt Tray Flag Channel](https://t.me/trayflag) 📲
+IP 地理位置、托盘旗帜、出口 IP、公网 IP 查询、Windows 托盘 IP、IP 变化通知、外部 IP 跟踪。

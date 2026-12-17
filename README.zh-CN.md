@@ -1,6 +1,6 @@
 # Ridbowt Tray Flag [![GitHub Release](https://img.shields.io/github/v/release/zhuqingyun66/TrayFlag?label=version)](https://github.com/zhuqingyun66/TrayFlag/releases)
 
-[English](README.md) | [Русский](README.ru.md) | 简体中文
+[English](README.en.md) | [Русский](README.ru.md) | 简体中文
 
 **Ridbowt Tray Flag** 是一款轻量级的 Windows IP 地理位置工具，可在系统托盘中直接显示你当前的公网 IP 地址、地理位置和国家旗帜。
 

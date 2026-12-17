@@ -1,6 +1,6 @@
 # Ridbowt Tray Flag [![GitHub Release](https://img.shields.io/github/v/release/Ridbowt/TrayFlag?label=version)](https://github.com/Ridbowt/TrayFlag/releases)
 
-[English](README.md) | **Русский**
+[English](README.en.md) | **Русский** | [简体中文](README.md)
 
 **Ridbowt Tray Flag** — лёгкая программа для Windows, которая показывает ваш текущий внешний IP-адрес, географическое местоположение и флаг страны прямо в системном трее.
 
